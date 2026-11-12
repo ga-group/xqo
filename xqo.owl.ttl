@@ -611,7 +611,15 @@ for front month/back month, or serial month/quarterly, etc."""@en .
 
 xqo:contract-months
 	a	owl:DatatypeProperty ;
-	rdfs:comment	"Indicator of concurrently active contracts in truffle syntax."@en ;
+	rdfs:comment	"""Indicator of concurrently active contracts in truffle active-contract syntax.
+
+A cycle is of the form `[repeat*][window(/|<)]MONTHS`, several cycles can be independently
+added via `+` or interspersed via `|`.
+
+Examples:
+- `6/HMUZ` for 6 quarterly contracts active at any one time
+- `2/FGHJKMNQUVXZ|HMUZ` for the two nearest serial months, and 4 more quarterlies
+- `2/FGJKNQVX+2/HMUZ` for two non-quarterly serial months, and the 2 nearest quarterlies."""@en ;
 	rdfs:domain	xqo:ContractSpecs ;
 	rdfs:label	"contract months"@en ;
 	rdfs:range	rdfs:Literal .

@@ -364,7 +364,15 @@ If one needs to uphold the uniqueness of base contract and marker type, or disti
     <rdfs:range rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future"/>
   </owl:ObjectProperty>
   <owl:DatatypeProperty rdf:about="http://schema.ga-group.nl/xqo/contract-months">
-    <rdfs:comment xml:lang="en">Indicator of concurrently active contracts in truffle syntax.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Indicator of concurrently active contracts in truffle active-contract syntax.
+
+A cycle is of the form `[repeat*][window(/|&lt;)]MONTHS`, several cycles can be independently
+added via `+` or interspersed via `|`.
+
+Examples:
+- `6/HMUZ` for 6 quarterly contracts active at any one time
+- `2/FGHJKMNQUVXZ|HMUZ` for the two nearest serial months, and 4 more quarterlies
+- `2/FGJKNQVX+2/HMUZ` for two non-quarterly serial months, and the 2 nearest quarterlies.</rdfs:comment>
     <rdfs:domain rdf:resource="http://schema.ga-group.nl/xqo/ContractSpecs"/>
     <rdfs:label xml:lang="en">contract months</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
