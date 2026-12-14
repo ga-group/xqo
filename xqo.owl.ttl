@@ -125,6 +125,13 @@ xqo:ExecutionModality
 	rdfs:comment	"A benchmark‑priced or rule‑driven mode by which a futures contract is entered or exited, where the execution price is determined not by the continuous limit order book but by a reference benchmark, auction process, or designated price‑formation rule."@en ;
 	rdfs:label	"execution modality"@en .
 
+xqo:BIC
+	a	owl:Class ;
+	a	xqo:ExecutionModality , xqo:BIC ;
+	rdfs:comment	"Modality in which a privately negotiated block trade is executed at the time of the index close (not necessarily at the price)."@en ;
+	rdfs:label	"BIC"@en ;
+	skos:editorialNote	"type-punning is used to allow users to either generically reference the execution modality, or to create their own subclasses, possibly encoding further exchange-specific details"@en .
+
 xqo:BTIC
 	a	owl:Class ;
 	a	xqo:ExecutionModality , xqo:BTIC ;
@@ -184,6 +191,17 @@ xqo:TMAC
 	rdfs:label	"TMAC"@en ;
 	skos:editorialNote	"type-punning is used to allow users to either generically reference the execution modality, or to create their own subclasses, possibly encoding further exchange-specific details"@en .
 
+
+xqo:BICVariant
+	a	owl:Class ;
+	owl:equivalentClass	[
+		a	owl:Restriction ;
+		owl:onProperty	xqo:executedVia ;
+		owl:someValuesFrom	xqo:BIC ;
+	] ;
+	rdfs:comment	"Operational contract variant that uses the block at index close execution modality."@en ;
+	rdfs:label	"BIC variant"@en ;
+	rdfs:subClassOf	xqo:OperationalVariant .
 
 xqo:BTICVariant
 	a	owl:Class ;
@@ -707,6 +725,35 @@ xqo:last-delivery
 	rdfs:comment	"Final day on which to take or make a delivery."@en ;
 	rdfs:domain	fibo-fbc-fi-fi:Future ;
 	rdfs:label	"last delivery date"@en ;
+	rdfs:range	xsd:date .
+
+xqo:expiry
+	a	owl:DatatypeProperty ;
+	rdfs:comment	"Date on which the contract expires."@en ;
+	rdfs:domain	fibo-fbc-fi-fi:Future ;
+	rdfs:label	"expiry date"@en ;
+	rdfs:range	xsd:date ;
+	skos:scopeNote	"""The exact meaning is up to the exchange but generally
+the expiry is on or after the last trade date.
+
+The order is spawn -> first trade -> last trade -> expiry"""@en .
+
+xqo:spawn
+	a	owl:DatatypeProperty ;
+	rdfs:comment	"Date on which the contract spawns."@en ;
+	rdfs:domain	fibo-fbc-fi-fi:Future ;
+	rdfs:label	"spawn date"@en ;
+	rdfs:range	xsd:date ;
+	skos:scopeNote	"""The exact meaning is up to the exchange but generally
+spawning happens before or on the first trade date.
+
+The order is spawn -> first trade -> last trade -> expiry"""@en .
+
+xqo:valuation
+	a	owl:DatatypeProperty ;
+	rdfs:comment	"Date on which the contract value is determined for the purpose of the final settlement."@en ;
+	rdfs:domain	fibo-fbc-fi-fi:Future ;
+	rdfs:label	"valuation date"@en ;
 	rdfs:range	xsd:date .
 
 xqo:final-settlement

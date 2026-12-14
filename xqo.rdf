@@ -100,6 +100,24 @@ The project's canonical home is &lt;http://schema.ga-group.nl/xqo/&gt;.
     <dcat:downloadURL rdf:resource="http://schema.ga-group.nl/xqo/rdf"/>
     <dcat:downloadURL rdf:resource="http://schema.ga-group.nl/xqo/ttl"/>
   </owl:Ontology>
+  <owl:Class rdf:about="http://schema.ga-group.nl/xqo/BIC">
+    <rdf:type rdf:resource="http://schema.ga-group.nl/xqo/BIC"/>
+    <rdf:type rdf:resource="http://schema.ga-group.nl/xqo/ExecutionModality"/>
+    <rdfs:comment xml:lang="en">Modality in which a privately negotiated block trade is executed at the time of the index close (not necessarily at the price).</rdfs:comment>
+    <rdfs:label xml:lang="en">BIC</rdfs:label>
+    <skos:editorialNote xml:lang="en">type-punning is used to allow users to either generically reference the execution modality, or to create their own subclasses, possibly encoding further exchange-specific details</skos:editorialNote>
+  </owl:Class>
+  <owl:Class rdf:about="http://schema.ga-group.nl/xqo/BICVariant">
+    <rdfs:comment xml:lang="en">Operational contract variant that uses the block at index close execution modality.</rdfs:comment>
+    <rdfs:label xml:lang="en">BIC variant</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://schema.ga-group.nl/xqo/OperationalVariant"/>
+    <owl:equivalentClass>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="http://schema.ga-group.nl/xqo/executedVia"/>
+        <owl:someValuesFrom rdf:resource="http://schema.ga-group.nl/xqo/BIC"/>
+      </owl:Restriction>
+    </owl:equivalentClass>
+  </owl:Class>
   <owl:Class rdf:about="http://schema.ga-group.nl/xqo/BTIC">
     <rdf:type rdf:resource="http://schema.ga-group.nl/xqo/BTIC"/>
     <rdf:type rdf:resource="http://schema.ga-group.nl/xqo/ExecutionModality"/>
@@ -409,6 +427,16 @@ beginning or the end of daylight saving.</skos:editorialNote>
     <rdfs:label xml:lang="en">executed via</rdfs:label>
     <rdfs:range rdf:resource="http://schema.ga-group.nl/xqo/ExecutionModality"/>
   </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://schema.ga-group.nl/xqo/expiry">
+    <rdfs:comment xml:lang="en">Date on which the contract expires.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future"/>
+    <rdfs:label xml:lang="en">expiry date</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <skos:scopeNote xml:lang="en">The exact meaning is up to the exchange but generally
+the expiry is on or after the last trade date.
+
+The order is spawn -&gt; first trade -&gt; last trade -&gt; expiry</skos:scopeNote>
+  </owl:DatatypeProperty>
   <owl:DatatypeProperty rdf:about="http://schema.ga-group.nl/xqo/final-settlement">
     <rdfs:comment xml:lang="en">Date on which all obligations are finally fulfilled and cash or securities are exchanged.</rdfs:comment>
     <rdfs:domain rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future"/>
@@ -529,6 +557,16 @@ The exchange discriminator can be captured by xqo:discriminator.</skos:scopeNote
     <rdfs:label xml:lang="en">ratio</rdfs:label>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
   </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://schema.ga-group.nl/xqo/spawn">
+    <rdfs:comment xml:lang="en">Date on which the contract spawns.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future"/>
+    <rdfs:label xml:lang="en">spawn date</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <skos:scopeNote xml:lang="en">The exact meaning is up to the exchange but generally
+spawning happens before or on the first trade date.
+
+The order is spawn -&gt; first trade -&gt; last trade -&gt; expiry</skos:scopeNote>
+  </owl:DatatypeProperty>
   <owl:ObjectProperty rdf:about="http://schema.ga-group.nl/xqo/specifiedBy">
     <rdfs:comment xml:lang="en">Links a futures contract to its contract specifications.</rdfs:comment>
     <rdfs:domain rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future"/>
@@ -583,6 +621,12 @@ applies here too.  FIBO provides `fibo-der-drc-bsc:hasTickValue` to
 capture the tick value (calculated as above) on a per-contract basis.
 Otherwise it's up to the modeller to define different contract specs
 for front month/back month, or serial month/quarterly, etc.</skos:editorialNote>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://schema.ga-group.nl/xqo/valuation">
+    <rdfs:comment xml:lang="en">Date on which the contract value is determined for the purpose of the final settlement.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Future"/>
+    <rdfs:label xml:lang="en">valuation date</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
   </owl:DatatypeProperty>
   <owl:ObjectProperty rdf:about="http://schema.ga-group.nl/xqo/variantOf">
     <rdfs:comment xml:lang="en">Links an operational futures variant to its outright contract.</rdfs:comment>
