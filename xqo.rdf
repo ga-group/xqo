@@ -634,6 +634,5 @@ for front month/back month, or serial month/quarterly, etc.</skos:editorialNote>
     <rdfs:comment xml:lang="en">Links an operational futures variant to its outright contract.</rdfs:comment>
     <rdfs:domain rdf:resource="http://schema.ga-group.nl/xqo/OperationalVariant"/>
     <rdfs:label xml:lang="en">variant of</rdfs:label>
-    <rdfs:subPropertyOf rdf:resource="http://purl.org/nemo/gufo#isDerivedFrom"/>
   </owl:ObjectProperty>
 </rdf:RDF>

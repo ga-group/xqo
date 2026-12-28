@@ -511,8 +511,7 @@ xqo:variantOf
 	a	owl:ObjectProperty ;
 	rdfs:comment	"Links an operational futures variant to its outright contract."@en ;
 	rdfs:domain	xqo:OperationalVariant ;
-	rdfs:label	"variant of"@en ;
-	rdfs:subPropertyOf	gufo:isDerivedFrom .
+	rdfs:label	"variant of"@en .
 
 xqo:executedVia
 	a	owl:ObjectProperty ;
