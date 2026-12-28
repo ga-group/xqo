@@ -736,7 +736,9 @@ xqo:expiry
 	skos:scopeNote	"""The exact meaning is up to the exchange but generally
 the expiry is on or after the last trade date.
 
-The order is spawn -> first trade -> last trade -> expiry"""@en .
+The order is spawn -> first trade -> last trade -> expiry
+
+For some futures with T+x settlement the expiry is last-trade-date + x."""@en .
 
 xqo:spawn
 	a	owl:DatatypeProperty ;

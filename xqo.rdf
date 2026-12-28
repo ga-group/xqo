@@ -435,7 +435,9 @@ beginning or the end of daylight saving.</skos:editorialNote>
     <skos:scopeNote xml:lang="en">The exact meaning is up to the exchange but generally
 the expiry is on or after the last trade date.
 
-The order is spawn -&gt; first trade -&gt; last trade -&gt; expiry</skos:scopeNote>
+The order is spawn -&gt; first trade -&gt; last trade -&gt; expiry
+
+For some futures with T+x settlement the expiry is last-trade-date + x.</skos:scopeNote>
   </owl:DatatypeProperty>
   <owl:DatatypeProperty rdf:about="http://schema.ga-group.nl/xqo/final-settlement">
     <rdfs:comment xml:lang="en">Date on which all obligations are finally fulfilled and cash or securities are exchanged.</rdfs:comment>
